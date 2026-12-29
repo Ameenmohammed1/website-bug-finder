@@ -1,0 +1,30 @@
+{
+  "name": "website-checker",
+  "version": "1.0.0",
+  "description": "Tests every page, link and button of a website and writes a PDF report with screenshots",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node demo/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "selenium-webdriver": "^4.55.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "selenium",
+    "website-testing",
+    "broken-links",
+    "qa",
+    "pdf-report"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ameenmohammed1/website-checker.git"
+  }
+}

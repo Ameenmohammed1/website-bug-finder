@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- PURPOSE: The front end. Enter a link, watch the progress, open the PDF. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Checker</title>
+<style>
+  body { font: 16px/1.5 "Segoe UI", Arial, sans-serif; max-width: 640px; margin: 12vh auto; padding: 0 20px; color: #1d2733; background: #f6f8fa }
+  form { display: flex; gap: 8px; flex-wrap: wrap }
+  input { flex: 1 1 260px; padding: 12px; font: inherit; border: 1px solid #aeb9c5; border-radius: 6px }
+  button { padding: 12px 22px; font: inherit; color: #fff; background: #0b5cad; border: 0; border-radius: 6px; cursor: pointer }
+  button:disabled { background: #8a97a5; cursor: wait }
+  #status { margin-top: 20px; overflow-wrap: anywhere }
+</style>
+<h1>Website Checker</h1>
+<form id="form">
+  <input id="url" type="url" required placeholder="https://example.com" aria-label="Website link">
+  <button id="start">Check website</button>
+</form>
+<div id="status" role="status"></div>
+<script>
+  const status = document.getElementById('status');
+  const start = document.getElementById('start');
+
+  // Sends the link to the server and shows live progress.
+  document.getElementById('form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    start.disabled = true;
+    status.textContent = 'Starting...';
+    const stream = new EventSource('/check?url=' + encodeURIComponent(document.getElementById('url').value));
+    const finish = () => { stream.close(); start.disabled = false; };
+
+    stream.onmessage = ({ data }) => {
+      const info = JSON.parse(data);
+      if (info.message) status.textContent = info.message;
+      if (info.error) { status.textContent = 'Error: ' + info.error; finish(); }
+      if (info.done) {
+        status.textContent = `${info.title}: ${info.working} of ${info.pages} pages working, ${info.failed} problems to fix, ${info.minor} links without a target, ${info.warnings} to check by hand. `;
+        const link = Object.assign(document.createElement('a'), { href: info.pdf, target: '_blank', textContent: 'Open PDF report' });
+        status.append(link);
+        finish();
+      }
+    };
+    stream.onerror = () => { status.textContent = 'Connection to the server was lost.'; finish(); };
+  });
+</script>
+</html>
