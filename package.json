@@ -1,5 +1,5 @@
 {
-  "name": "website-checker",
+  "name": "website-bug-finder",
   "version": "1.0.0",
   "description": "Tests every page, link and button of a website and writes a PDF report with screenshots",
   "type": "module",
@@ -25,6 +25,6 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Ameenmohammed1/website-checker.git"
+    "url": "git+https://github.com/Ameenmohammed1/website-bug-finder.git"
   }
 }

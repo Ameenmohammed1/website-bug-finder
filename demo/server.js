@@ -8,7 +8,7 @@ const app = express();
 // Header and footer of every page. "links" lets one page have a wrong menu link.
 const layout = ({ title, heading, body, links = {} }) => `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${heading} at Harbor Coffee, a made-up shop used to demo Website Checker."><title>${title}</title>
+<meta name="description" content="${heading} at Harbor Coffee, a made-up shop used to demo Website Bug Finder."><title>${title}</title>
 <link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box } body { margin: 0; font: 17px/1.6 "Segoe UI", Arial, sans-serif; color: #23302b; background: #fff }

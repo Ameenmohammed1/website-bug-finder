@@ -1,10 +1,10 @@
-# Website Checker
+# Website Bug Finder
 
-Enter a website link. Website Checker opens every page in Chrome, clicks the links and buttons, and writes a PDF report with a screenshot of each problem.
+Enter a website link. Website Bug Finder opens every page in Chrome, clicks the links and buttons, and writes a PDF report with a screenshot of each problem.
 
 ![Demo: checking a small coffee shop website and reading the report](docs/demo.gif)
 
-[Watch the video](docs/demo.mp4) · [Read a sample report](docs/sample-report.pdf)
+[Watch the video with sound](docs/demo.mp4) · [Read a sample report](docs/sample-report.pdf)
 
 Built with Node.js, Express and Selenium.
 
@@ -13,8 +13,8 @@ Built with Node.js, Express and Selenium.
 You need [Node.js](https://nodejs.org) 22 or newer and Google Chrome.
 
 ```bash
-git clone https://github.com/Ameenmohammed1/website-checker.git
-cd website-checker
+git clone https://github.com/Ameenmohammed1/website-bug-finder.git
+cd website-bug-finder
 npm install
 npm start
 ```
