@@ -4,7 +4,7 @@ Enter a website link. Website Bug Finder opens every page in Chrome, clicks the 
 
 ![Demo: checking a small coffee shop website and reading the report](docs/demo.gif)
 
-[Watch the video with sound](docs/demo.mp4) · [Read a sample report](docs/sample-report.pdf)
+[Watch the video with sound](https://cdn.jsdelivr.net/gh/Ameenmohammed1/website-bug-finder@main/docs/demo.mp4) · [Read a sample report](docs/sample-report.pdf)
 
 Built with Node.js, Express and Selenium.
 
